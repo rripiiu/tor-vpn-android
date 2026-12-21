@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+    id 'org.jetbrains.kotlin.android' version '2.1.21'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.1.21'
+}
+
+android {
+    namespace 'app.torvpn'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.torvpn'
+        minSdk 24
+        targetSdk 36
+        versionCode 3
+        versionName '1.0.2'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+    }
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.05.01')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.datastore:datastore-preferences:1.1.7'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    implementation('info.guardianproject:tor-android:0.4.8.21.2') {
+        // TorService's AAR contains Java classes. Use the app's Kotlin runtime.
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib'
+    }
+    implementation('com.zaneschepke:hevtunnel:1.0.1') {
+        // The AAR exposes only the JNI wrapper and has no Android view classes.
+        exclude group: 'androidx.appcompat', module: 'appcompat'
+        exclude group: 'com.google.android.material', module: 'material'
+    }
+}
+
+android.testOptions.unitTests.includeAndroidResources = true
+
+dependencies {
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+    testImplementation 'androidx.compose.ui:ui-test-junit4'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+}

@@ -1,0 +1,21 @@
+pluginManagement {
+    resolutionStrategy.eachPlugin { if (requested.id.id == "com.android.application") useModule("com.android.tools.build:gradle:" + requested.version) }
+    repositories {
+        if (System.getenv('TORVPN_GOOGLE_MIRROR')) maven { url = uri(System.getenv('TORVPN_GOOGLE_MIRROR')); allowInsecureProtocol = url.host == '127.0.0.1'; content { includeGroupByRegex('com[.]android.*|androidx.*|com[.]google[.]android[.]material|com[.]google[.]testing[.]platform.*') } }
+        google { content { includeGroupByRegex('com[.]android.*|androidx.*|com[.]google[.]android[.]material|com[.]google[.]testing[.]platform.*') } }
+        if (System.getenv('TORVPN_CENTRAL_MIRROR')) maven { url = uri(System.getenv('TORVPN_CENTRAL_MIRROR')); allowInsecureProtocol = url.host == '127.0.0.1' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        if (System.getenv('TORVPN_GOOGLE_MIRROR')) maven { url = uri(System.getenv('TORVPN_GOOGLE_MIRROR')); allowInsecureProtocol = url.host == '127.0.0.1'; content { includeGroupByRegex('com[.]android.*|androidx.*|com[.]google[.]android[.]material|com[.]google[.]testing[.]platform.*') } }
+        google { content { includeGroupByRegex('com[.]android.*|androidx.*|com[.]google[.]android[.]material|com[.]google[.]testing[.]platform.*') } }
+        if (System.getenv('TORVPN_CENTRAL_MIRROR')) maven { url = uri(System.getenv('TORVPN_CENTRAL_MIRROR')); allowInsecureProtocol = url.host == '127.0.0.1' }
+        mavenCentral()
+    }
+}
+rootProject.name = 'TorVPN'
+include ':app'

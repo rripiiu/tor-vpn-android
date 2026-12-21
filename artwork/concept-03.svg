@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Orbit icon">
+  <defs>
+    <linearGradient id="graphite" x2="0.75" y2="1">
+      <stop stop-color="#38373A"/>
+      <stop offset="1" stop-color="#161617"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" rx="24" fill="url(#graphite)"/>
+  <g fill="none" stroke-width="8" stroke-linecap="round">
+    <path d="M40,69 A21,21 0 0,1 55,33" stroke="#F4F0EC"/>
+    <path d="M69,39 A21,21 0 0,1 55,75" stroke="#EA795F"/>
+  </g>
+  <circle cx="54" cy="54" r="4" fill="#EA795F"/>
+</svg>
